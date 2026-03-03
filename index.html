@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Growth — Nouvelle Palette</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0F0F18; color: #fff; padding: 40px; }
+  h1 { font-size: 13px; letter-spacing: 4px; text-transform: uppercase; color: #3593EE; margin-bottom: 6px; }
+  h2 { font-size: 36px; font-weight: 800; color: #fff; margin-bottom: 48px; }
+  h2 span { background: linear-gradient(90deg, #3593EE, #7B2CBF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+  .section { margin-bottom: 56px; }
+  .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #64748B; margin-bottom: 20px; border-left: 3px solid #3593EE; padding-left: 10px; }
+
+  .swatches { display: flex; gap: 16px; flex-wrap: wrap; }
+  .swatch { flex: 1; min-width: 160px; border-radius: 12px; overflow: hidden; }
+  .swatch-color { height: 90px; position: relative; }
+  .swatch-gradient { height: 90px; background: linear-gradient(135deg, #3593EE, #7B2CBF); border-radius: 12px 12px 0 0; }
+  .swatch-info { padding: 14px 16px; background: #1A1A2E; }
+  .swatch-name { font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+  .swatch-hex { font-size: 11px; color: #64748B; font-family: monospace; margin-bottom: 6px; }
+  .swatch-use { font-size: 10px; color: #94A3B8; line-height: 1.5; }
+
+  .role-badge { display: inline-block; font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; margin-bottom: 8px; font-weight: 700; }
+  .role-anchor { background: #1B0059; color: #7B9ADF; border: 1px solid #3D5CA2; }
+  .role-accent { background: #0D2340; color: #3593EE; border: 1px solid #3593EE44; }
+  .role-new { background: #1a0a2e; color: #7B2CBF; border: 1px solid #7B2CBF44; }
+  .role-surface { background: #1a2030; color: #94A3B8; border: 1px solid #334155; }
+  .role-electric { background: #001a2e; color: #00D4FF; border: 1px solid #00D4FF44; }
+  .role-neon { background: #0a1a2e; color: #6EE7B7; border: 1px solid #6EE7B744; }
+
+  /* Preview cards */
+  .preview { margin-top: 48px; }
+  .preview-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+  /* Slide mock — dark */
+  .slide-mock { border-radius: 12px; overflow: hidden; border: 1px solid #2A2A4A; }
+  .slide-dark { background: #1B0059; padding: 32px; min-height: 220px; position: relative; }
+  .slide-dark::before { content: '∞'; position: absolute; right: -20px; top: -10px; font-size: 180px; color: rgba(53,147,238,0.08); font-weight: 900; }
+  .slide-light { background: #fff; padding: 32px; min-height: 220px; }
+  .slide-light-header { background: #F8FAFF; margin: -32px -32px 24px -32px; padding: 16px 32px; border-bottom: 3px solid; border-image: linear-gradient(90deg, #3593EE, #7B2CBF) 1; }
+
+  .tag { display: inline-block; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #3593EE; font-weight: 700; margin-bottom: 8px; }
+  .mock-title-dark { font-size: 24px; font-weight: 800; color: #fff; line-height: 1.2; margin-bottom: 8px; }
+  .mock-subtitle-dark { font-size: 11px; color: #7B9ADF; margin-bottom: 20px; }
+  .mock-title-light { font-size: 22px; font-weight: 800; color: #1B0059; line-height: 1.2; }
+  .mock-subtitle-light { font-size: 10px; color: #3593EE; letter-spacing: 2px; text-transform: uppercase; font-weight: 700; margin-bottom: 8px; }
+  .grad-line { height: 3px; background: linear-gradient(90deg, #3593EE, #7B2CBF); border-radius: 2px; margin: 12px 0 20px; }
+
+  .kpi-row { display: flex; gap: 12px; margin-top: 16px; }
+  .kpi { background: rgba(255,255,255,0.07); border: 1px solid rgba(53,147,238,0.25); border-radius: 8px; padding: 10px 16px; flex: 1; }
+  .kpi-val { font-size: 22px; font-weight: 800; background: linear-gradient(90deg, #3593EE, #7B2CBF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .kpi-label { font-size: 8px; color: #7B9ADF; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+  .card-row { display: flex; gap: 12px; margin-top: 20px; }
+  .card { background: #F8FAFF; border: 1px solid #E2E8F0; border-left: 4px solid; border-radius: 0 8px 8px 0; padding: 14px 16px; flex: 1; }
+  .card-1 { border-left-color: #3593EE; }
+  .card-2 { border-left-color: #7B2CBF; }
+  .card-3 { border-left-color: #00D4FF; }
+  .card-title { font-size: 11px; font-weight: 700; color: #1B0059; margin-bottom: 4px; }
+  .card-text { font-size: 9px; color: #64748B; line-height: 1.5; }
+
+  .new-accent-demo { display: flex; gap: 12px; margin-top: 16px; flex-wrap: wrap; }
+  .accent-chip { display: flex; align-items: center; gap: 8px; background: #1A1A2E; border-radius: 8px; padding: 8px 14px; border: 1px solid #2A2A4A; }
+  .chip-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .chip-text { font-size: 10px; }
+  .chip-label { font-weight: 700; }
+  .chip-hex { font-family: monospace; color: #64748B; font-size: 9px; }
+
+  .divider { height: 1px; background: linear-gradient(90deg, transparent, #3593EE33, #7B2CBF33, transparent); margin: 32px 0; }
+
+  .rationale { background: #1A1A2E; border-radius: 12px; padding: 24px; margin-top: 32px; border: 1px solid #2A2A4A; }
+  .rationale h3 { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: #3593EE; margin-bottom: 16px; }
+  .rationale-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .rationale-item { font-size: 11px; color: #94A3B8; line-height: 1.6; }
+  .rationale-item strong { color: #fff; display: block; margin-bottom: 4px; font-size: 12px; }
+
+  @media (max-width: 700px) { .preview-grid, .rationale-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<h1>Quantum Growth</h1>
+<h2>Nouvelle Palette — <span>Moderne & Avant-gardiste</span></h2>
+
+<!-- ANCRE -->
+<div class="section">
+  <div class="section-label">Couleur Ancre — inchangée</div>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1B0059; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-anchor">Ancre</div>
+        <div class="swatch-name">Royal</div>
+        <div class="swatch-hex">#1B0059</div>
+        <div class="swatch-use">Titres, accents de bordure, fond cover uniquement. Utilisé en accent — jamais en fond de slide de contenu.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- GRADIENT SIGNATURE -->
+<div class="section">
+  <div class="section-label">Gradient Signature — conservé</div>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-gradient"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-accent">Signature</div>
+        <div class="swatch-name">Azure → Violet</div>
+        <div class="swatch-hex">#3593EE → #7B2CBF</div>
+        <div class="swatch-use">ADN visuel de Quantum. Lignes d'accent, KPI, boutons CTA, logo infini.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#3593EE; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-accent">Primaire</div>
+        <div class="swatch-name">Azure</div>
+        <div class="swatch-hex">#3593EE</div>
+        <div class="swatch-use">Surtitres CAPS, icônes d'action, liens, accent principal.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#7B2CBF; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-new">Primaire</div>
+        <div class="swatch-name">Violet</div>
+        <div class="swatch-hex">#7B2CBF</div>
+        <div class="swatch-use">Fin du gradient, badges, tags, accents secondaires.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- NOUVELLES COULEURS -->
+<div class="section">
+  <div class="section-label">✨ Nouvelles couleurs — modernité & vie</div>
+  <div class="swatches">
+
+    <div class="swatch">
+      <div class="swatch-color" style="background:#00D4FF; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-electric">Electric</div>
+        <div class="swatch-name">Cyan Electric</div>
+        <div class="swatch-hex">#00D4FF</div>
+        <div class="swatch-use">3e couleur d'accent pour les slides tech/data. Icônes data, graphiques, highlights sur fond sombre. Jamais sur fond clair.</div>
+      </div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch-color" style="background:#6EE7B7; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-neon">Success</div>
+        <div class="swatch-name">Mint</div>
+        <div class="swatch-hex">#6EE7B7</div>
+        <div class="swatch-use">Indicateur de succès / inclus / validé. Remplace le vert terne. Moderne, lumineux, lisible.</div>
+      </div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F97316; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge style="background:#2d1200;color:#F97316;border:1px solid #F9731644;">Energie</div>
+        <div class="swatch-name">Ember</div>
+        <div class="swatch-hex">#F97316</div>
+        <div class="swatch-use">Accent chaleureux et énergique. ROI, chiffres business clés, call-to-action secondaires. Crée un contraste fort avec Royal.</div>
+      </div>
+    </div>
+
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0F172A; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="role-badge role-surface">Deep</div>
+        <div class="swatch-name">Deep Navy</div>
+        <div class="swatch-hex">#0F172A</div>
+        <div class="swatch-use">Alternative à Royal pour les fonds sombres tech. Plus moderne, moins "corporate". Cover, slides d'impact.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- SURFACES -->
+<div class="section">
+  <div class="section-label">Surfaces & Neutrals</div>
+  <div class="swatches">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF; border-radius:12px 12px 0 0; border: 1px solid #E2E8F0;"></div>
+      <div class="swatch-info" style="background:#1A1A2E;">
+        <div class="swatch-name" style="color:#fff;">White</div>
+        <div class="swatch-hex">#FFFFFF</div>
+        <div class="swatch-use">Fond principal slides de contenu.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#F8FAFF; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info" style="background:#1A1A2E;">
+        <div class="swatch-name" style="color:#fff;">Ice</div>
+        <div class="swatch-hex">#F8FAFF</div>
+        <div class="swatch-use">Header band des slides claires, cartes secondaires.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#EEF2FF; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info" style="background:#1A1A2E;">
+        <div class="swatch-name" style="color:#fff;">Mist</div>
+        <div class="swatch-hex">#EEF2FF</div>
+        <div class="swatch-use">Fond de cards, zones de données, backgrounds subtils.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E2E8F0; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info" style="background:#1A1A2E;">
+        <div class="swatch-name" style="color:#fff;">Border</div>
+        <div class="swatch-hex">#E2E8F0</div>
+        <div class="swatch-use">Bordures légères, séparateurs, lignes de tableau.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#1A1A2E; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info">
+        <div class="swatch-name">Charcoal</div>
+        <div class="swatch-hex">#1A1A2E</div>
+        <div class="swatch-use">Corps de texte principal. Plus moderne que le gris.</div>
+      </div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#64748B; border-radius:12px 12px 0 0;"></div>
+      <div class="swatch-info" style="background:#1A1A2E;">
+        <div class="swatch-name" style="color:#fff;">Slate</div>
+        <div class="swatch-hex">#64748B</div>
+        <div class="swatch-use">Texte secondaire, captions, sources, footnotes.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- PREVIEW SLIDES -->
+<div class="preview">
+  <div class="section-label">Aperçu dans les slides</div>
+  <div class="preview-grid">
+
+    <!-- Dark slide mock -->
+    <div class="slide-mock">
+      <div class="slide-dark">
+        <div class="tag">DELIVERY METHODOLOGY</div>
+        <div class="mock-title-dark">How We Deliver.<br>Zero Surprises.</div>
+        <div class="mock-subtitle-dark">Fixed scope. Fixed price. Full ownership.</div>
+        <div class="kpi-row">
+          <div class="kpi"><div class="kpi-val">7</div><div class="kpi-label">Weeks</div></div>
+          <div class="kpi"><div class="kpi-val">3</div><div class="kpi-label">Seniors</div></div>
+          <div class="kpi"><div class="kpi-val" style="font-size:16px;">37.5k€</div><div class="kpi-label">Fixed Price</div></div>
+        </div>
+      </div>
+      <div style="background:#0F172A; padding:8px 16px; font-size:9px; color:#64748B; letter-spacing:1px;">FOND SOMBRE — Deep Navy #0F172A + accents Azure/Cyan</div>
+    </div>
+
+    <!-- Light slide mock -->
+    <div class="slide-mock">
+      <div class="slide-light">
+        <div class="slide-light-header">
+          <div class="mock-subtitle-light">THE PROBLEM</div>
+          <div class="mock-title-light" style="font-size:18px;">Sales teams lose time, revenue, and trust.</div>
+        </div>
+        <div class="card-row">
+          <div class="card card-1">
+            <div class="card-title">Structured CRM</div>
+            <div class="card-text">Configured to your real sales process, not Salesforce defaults.</div>
+          </div>
+          <div class="card card-2">
+            <div class="card-title">Automation</div>
+            <div class="card-text">Lead assignment, validation rules, email templates.</div>
+          </div>
+          <div class="card card-3">
+            <div class="card-title" style="color:#00D4FF;">Data Visibility</div>
+            <div class="card-text">Real-time dashboards, pipeline, forecast.</div>
+          </div>
+        </div>
+      </div>
+      <div style="background:#F8FAFF; padding:8px 16px; font-size:9px; color:#64748B; letter-spacing:1px; border-top:1px solid #E2E8F0;">FOND CLAIR — White + header Ice + bordures gradient</div>
+    </div>
+
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- RATIONALE -->
+<div class="rationale">
+  <h3>Pourquoi ces nouvelles couleurs</h3>
+  <div class="rationale-grid">
+    <div class="rationale-item">
+      <strong>Cyan Electric #00D4FF</strong>
+      Couleur tech par excellence. Associée aux dashboards, data, IA. Crée une tension visuelle dynamique avec Royal et le gradient Azure→Violet. Effet "avant-gardiste" immédiat.
+    </div>
+    <div class="rationale-item">
+      <strong>Ember #F97316</strong>
+      Un orange chaud inattendu dans une palette froide — c'est exactement ça qui crée la surprise et la mémorabilité. Parfait pour mettre en valeur les ROI, les chiffres business, les CTA.
+    </div>
+    <div class="rationale-item">
+      <strong>Mint #6EE7B7</strong>
+      Remplace le vert terne du traffic light. Moderne, lumineux, converti très bien en impression. Statut "inclus / validé / succès" sans paraître générique.
+    </div>
+    <div class="rationale-item">
+      <strong>Deep Navy #0F172A</strong>
+      Alternative à Royal pour les fonds sombres. Moins violet, plus tech/startup. Utilisé pour la cover et 1-2 slides d'impact maximum.
+    </div>
+  </div>
+</div>
+
+<!-- COLOR CHIPS FINAL -->
+<div style="margin-top:40px;">
+  <div class="section-label">Palette complète — référence rapide</div>
+  <div class="new-accent-demo">
+    <div class="accent-chip"><div class="chip-dot" style="background:#1B0059;border:1px solid #3D5CA2;"></div><div class="chip-text"><div class="chip-label">Royal</div><div class="chip-hex">#1B0059</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#0F172A;"></div><div class="chip-text"><div class="chip-label">Deep Navy</div><div class="chip-hex">#0F172A</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#3593EE;"></div><div class="chip-text"><div class="chip-label">Azure</div><div class="chip-hex">#3593EE</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#7B2CBF;"></div><div class="chip-text"><div class="chip-label">Violet</div><div class="chip-hex">#7B2CBF</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#00D4FF;"></div><div class="chip-text"><div class="chip-label">Cyan Electric</div><div class="chip-hex">#00D4FF</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#F97316;"></div><div class="chip-text"><div class="chip-label">Ember</div><div class="chip-hex">#F97316</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#6EE7B7;"></div><div class="chip-text"><div class="chip-label">Mint</div><div class="chip-hex">#6EE7B7</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#1A1A2E;border:1px solid #2A2A4A;"></div><div class="chip-text"><div class="chip-label">Charcoal</div><div class="chip-hex">#1A1A2E</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#64748B;"></div><div class="chip-text"><div class="chip-label">Slate</div><div class="chip-hex">#64748B</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#F8FAFF;border:1px solid #E2E8F0;"></div><div class="chip-text"><div class="chip-label">Ice</div><div class="chip-hex">#F8FAFF</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#EEF2FF;border:1px solid #E2E8F0;"></div><div class="chip-text"><div class="chip-label">Mist</div><div class="chip-hex">#EEF2FF</div></div></div>
+    <div class="accent-chip"><div class="chip-dot" style="background:#E2E8F0;border:1px solid #CBD5E1;"></div><div class="chip-text"><div class="chip-label">Border</div><div class="chip-hex">#E2E8F0</div></div></div>
+  </div>
+</div>
+
+</body>
+</html>
